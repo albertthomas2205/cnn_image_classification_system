@@ -1,0 +1,42 @@
+data:
+  root_dir: /home/ihub/Downloads/archive/data
+  classes:
+    - bike
+    - cars
+    - cats
+    - dogs
+    - flowers
+    - horses
+    - human
+  image_size: [128, 128]
+  batch_size: 32
+  val_split: 0.2
+  random_seed: 42
+
+model:
+  backbone: MobileNetV2        # Options: MobileNetV2 | ResNet50 | EfficientNetB0 | custom
+  pretrained: true
+  freeze_base: true
+  dense_units: 128
+  dropout_rate: 0.4
+  num_classes: 7
+
+training:
+  epochs: 50
+  fine_tune_epochs: 20
+  learning_rate: 0.0003
+  fine_tune_lr: 0.0001
+  optimizer: adam
+  loss: cross_entropy
+
+callbacks:
+  early_stopping_patience: 7
+  reduce_lr_patience: 3
+  reduce_lr_factor: 0.5
+  min_lr: 1.0e-7
+
+artifacts:
+  model_dir: artifacts/model/
+  logs_dir: artifacts/logs/
+  checkpoints_dir: artifacts/checkpoints/
+  evaluation_dir: artifacts/evaluation/

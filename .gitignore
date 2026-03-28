@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environments
+venv/
+.venv/
+env/
+ENV/
+
+# ML artifacts / outputs
+artifacts/
+logs/
+checkpoints/
+*.ckpt
+*.pth
+*.pt
+*.h5
+*.onnx
+
+# OS
+.DS_Store
